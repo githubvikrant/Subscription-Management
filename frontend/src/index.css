@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Global responsive helpers */
+html, body, #root {
+  height: 100%;
+}
+
+/* Tables: wrap long content and scale nicely */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  word-break: break-word;
+}
+
+/* Small screens: simplify the subscription table by hiding less critical columns */
+@media (max-width: 640px) {
+  /* Hide columns: Plan(2), Start(3), End(4), Monthly Cost(5), Remaining Days(7) */
+  table thead th:nth-child(2),
+  table thead th:nth-child(3),
+  table thead th:nth-child(4),
+  table thead th:nth-child(5),
+  table thead th:nth-child(7),
+  table tbody td:nth-child(2),
+  table tbody td:nth-child(3),
+  table tbody td:nth-child(4),
+  table tbody td:nth-child(5),
+  table tbody td:nth-child(7) {
+    display: none;
+  }
+
+  /* Tighter cell padding on small screens */
+  table th, table td {
+    padding: 0.5rem;
+  }
+}
+
+/* Medium screens: optionally keep Remaining Days hidden; reveal dates */
+@media (min-width: 641px) and (max-width: 768px) {
+  table thead th:nth-child(7),
+  table tbody td:nth-child(7) {
+    display: none;
+  }
+}
